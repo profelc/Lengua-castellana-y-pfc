@@ -3,24 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lengua Castellana y PFC | ENSBC</title>
+  <title>Lengua Castellana y PFC | Antioquia</title>
   <style>
     :root {
-      --primary: #1b365d;
-      --primary-dark: #112440;
-      --accent: #b88a1e;
-      --accent-soft: #f9f3e3;
-      --bg: #f6f8fb;
+      --green-dark: #0a3f24;
+      --green-primary: #146c3e;
+      --green-accent: #1f8f52;
+      --green-soft: #e9f6ef;
+      --green-border: #c6e2d2;
+      --bg: #f6fbf8;
       --surface: #ffffff;
-      --text: #1f2937;
-      --muted: #52606d;
-      --border: #dde3ec;
-      --ok: #15803d;
-      --ok-bg: #ecfdf3;
-      --bad: #b91c1c;
-      --bad-bg: #fef2f2;
+      --text: #16281e;
+      --muted: #466052;
+      --border: #d7e6dd;
       --radius: 12px;
-      --shadow: 0 8px 24px rgba(17, 36, 64, 0.08);
+      --shadow: 0 6px 20px rgba(10, 63, 36, 0.08);
+      --font-main: "Aptos", "Aptos Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Calibri, Arial, sans-serif;
     }
 
     * {
@@ -30,17 +28,25 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: var(--font-main);
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
     }
 
+    button,
+    input,
+    select,
+    textarea {
+      font-family: var(--font-main);
+    }
+
     header {
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-primary) 100%);
       color: #ffffff;
       padding: 2.5rem 1.25rem 2.25rem;
-      border-bottom: 4px solid var(--accent);
+      border-bottom: 5px solid #ffffff;
+      box-shadow: 0 3px 14px rgba(10, 63, 36, 0.16);
     }
 
     .container {
@@ -52,23 +58,23 @@
       font-size: 0.85rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #f3d98b;
+      color: #d7f3e3;
       font-weight: 600;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
     }
 
     h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-family: var(--font-main);
+      font-size: clamp(2rem, 4vw, 2.75rem);
       font-weight: 700;
-      line-height: 1.18;
+      line-height: 1.15;
       margin-bottom: 0.65rem;
     }
 
     .subtitle {
-      max-width: 720px;
-      color: #e2e8f0;
-      font-size: 1.02rem;
+      max-width: 740px;
+      color: #ebf8f0;
+      font-size: 1.03rem;
     }
 
     .meta-bar {
@@ -76,8 +82,8 @@
       flex-wrap: wrap;
       gap: 0.75rem 1.5rem;
       margin-top: 1.25rem;
-      font-size: 0.9rem;
-      color: #cbd5e1;
+      font-size: 0.92rem;
+      color: #d7f3e3;
     }
 
     nav {
@@ -86,13 +92,13 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      box-shadow: 0 2px 8px rgba(17, 36, 64, 0.04);
+      box-shadow: 0 2px 10px rgba(10, 63, 36, 0.05);
     }
 
     .nav-inner {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 0.65rem 1.25rem;
+      padding: 0.7rem 1.25rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -103,21 +109,21 @@
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 600;
-      padding: 0.5rem 0.95rem;
+      padding: 0.52rem 1rem;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.18s ease;
     }
 
     .tab-btn:hover {
-      background: #eef2f7;
-      color: var(--primary);
+      background: var(--green-soft);
+      color: var(--green-dark);
     }
 
     .tab-btn.active {
-      background: var(--primary);
+      background: var(--green-primary);
       color: #ffffff;
     }
 
@@ -146,20 +152,28 @@
     }
 
     .section-head h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      color: var(--primary);
-      font-size: 1.65rem;
-      margin-bottom: 0.35rem;
+      font-family: var(--font-main);
+      color: var(--green-dark);
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
     }
 
     .section-head p {
       color: var(--muted);
       font-size: 0.98rem;
+      max-width: 780px;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 1.25rem;
     }
 
@@ -168,11 +182,17 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 1.35rem;
-      box-shadow: 0 2px 10px rgba(17, 36, 64, 0.04);
+      box-shadow: 0 2px 10px rgba(10, 63, 36, 0.04);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 1rem;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card:hover {
+      border-color: var(--green-accent);
+      box-shadow: var(--shadow);
     }
 
     .badge {
@@ -181,21 +201,24 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 0.22rem 0.6rem;
+      padding: 0.24rem 0.65rem;
       border-radius: 6px;
-      background: var(--accent-soft);
-      color: #825e0e;
-      margin-bottom: 0.6rem;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid var(--green-border);
+      margin-bottom: 0.65rem;
     }
 
-    .badge-blue {
-      background: #e8eef7;
-      color: var(--primary);
+    .badge-solid {
+      background: var(--green-primary);
+      color: #ffffff;
+      border-color: var(--green-primary);
     }
 
     .card h3 {
-      font-size: 1.15rem;
-      color: var(--primary-dark);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--green-dark);
       margin-bottom: 0.45rem;
     }
 
@@ -207,12 +230,49 @@
     .topic-list {
       margin-top: 0.75rem;
       padding-left: 1.15rem;
-      font-size: 0.91rem;
+      font-size: 0.92rem;
       color: var(--text);
     }
 
     .topic-list li + li {
       margin-top: 0.28rem;
+    }
+
+    .pdf-list {
+      list-style: none;
+      margin-top: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .pdf-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--green-dark);
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      padding: 0.55rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.15s ease;
+    }
+
+    .pdf-link:hover {
+      background: #d7efe1;
+    }
+
+    .folder-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f4faf6;
+      border: 1px dashed var(--green-border);
+      border-radius: 6px;
+      padding: 0.42rem 0.65rem;
     }
 
     .btn {
@@ -221,11 +281,11 @@
       justify-content: center;
       gap: 0.4rem;
       border: none;
-      background: var(--primary);
+      background: var(--green-primary);
       color: #ffffff;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 600;
-      padding: 0.6rem 1rem;
+      padding: 0.62rem 1rem;
       border-radius: 8px;
       cursor: pointer;
       text-decoration: none;
@@ -233,17 +293,17 @@
     }
 
     .btn:hover {
-      background: var(--primary-dark);
+      background: var(--green-dark);
     }
 
     .btn-outline {
-      background: transparent;
-      color: var(--primary);
-      border: 1px solid var(--primary);
+      background: #ffffff;
+      color: var(--green-primary);
+      border: 1px solid var(--green-primary);
     }
 
     .btn-outline:hover {
-      background: #eef2f7;
+      background: var(--green-soft);
     }
 
     .search-box {
@@ -253,7 +313,7 @@
     .search-box input {
       width: 100%;
       max-width: 440px;
-      padding: 0.7rem 0.95rem;
+      padding: 0.72rem 0.95rem;
       border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 0.95rem;
@@ -262,135 +322,36 @@
     }
 
     .search-box input:focus {
-      outline: 2px solid #93b0d9;
-      border-color: var(--primary);
+      outline: 2px solid #8fd1ad;
+      border-color: var(--green-primary);
     }
 
     .notice {
       background: var(--surface);
-      border-left: 4px solid var(--accent);
+      border-left: 4px solid var(--green-primary);
       border-radius: 8px;
       padding: 1.1rem 1.25rem;
       margin-top: 1.75rem;
-      box-shadow: 0 2px 10px rgba(17, 36, 64, 0.04);
+      box-shadow: 0 2px 10px rgba(10, 63, 36, 0.04);
       font-size: 0.94rem;
       color: var(--text);
     }
 
     .notice strong {
-      color: var(--primary-dark);
+      color: var(--green-dark);
     }
 
-    .quiz-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      box-shadow: var(--shadow);
-      max-width: 780px;
-    }
-
-    .quiz-q {
-      font-size: 1.03rem;
-      font-weight: 600;
-      color: var(--primary-dark);
+    .back-row {
       margin-bottom: 1rem;
-    }
-
-    .quiz-passage {
-      background: #f3f6fb;
-      border-left: 3px solid var(--primary);
-      padding: 0.9rem 1.1rem;
-      border-radius: 6px;
-      font-size: 0.94rem;
-      color: #243b53;
-      margin-bottom: 1rem;
-    }
-
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .opt-btn {
-      text-align: left;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.72rem 0.95rem;
-      font-size: 0.94rem;
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .opt-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: #f5f8fc;
-    }
-
-    .opt-btn.correct {
-      background: var(--ok-bg);
-      border-color: var(--ok);
-      color: var(--ok);
-      font-weight: 600;
-    }
-
-    .opt-btn.incorrect {
-      background: var(--bad-bg);
-      border-color: var(--bad);
-      color: var(--bad);
-    }
-
-    .feedback {
-      margin-top: 0.95rem;
-      padding: 0.85rem 1rem;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      display: none;
-    }
-
-    .feedback.show {
-      display: block;
-    }
-
-    .feedback.ok {
-      background: var(--ok-bg);
-      color: #14532d;
-      border: 1px solid #bbf7d0;
-    }
-
-    .feedback.bad {
-      background: var(--bad-bg);
-      color: #7f1d1d;
-      border: 1px solid #fecaca;
-    }
-
-    .quiz-footer {
-      margin-top: 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .score-pill {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--primary);
-      background: #e8eef7;
-      padding: 0.35rem 0.8rem;
-      border-radius: 999px;
     }
 
     footer {
-      background: var(--primary-dark);
-      color: #cbd5e1;
+      background: var(--green-dark);
+      color: #e1f5ea;
       text-align: center;
-      padding: 1.4rem 1.25rem;
-      font-size: 0.86rem;
+      padding: 1.45rem 1.25rem;
+      font-size: 0.88rem;
+      border-top: 4px solid #ffffff;
     }
   </style>
 </head>
@@ -398,10 +359,10 @@
   <!-- EDITA AQUÍ: Encabezado principal del portal -->
   <header>
     <div class="container">
-      <div class="eyebrow">I.E. Escuela Normal Superior del Bajo Cauca · Caucasia, Antioquia</div>
+      <div class="eyebrow">Caucasia · Antioquia, Colombia</div>
       <h1>Lengua Castellana y PFC</h1>
       <p class="subtitle">
-        Espacio educativo para compartir guías, lecturas, talleres y actividades de repaso organizadas por curso.
+        Espacio educativo pensado para fortalecer los aprendizajes vinculándonos con la era digital y la inteligencia artificial, con guías, lecturas y talleres organizados por grado y periodo.
       </p>
       <div class="meta-bar">
         <span><strong>Docente:</strong> Juan David Bettín Hoyos</span>
@@ -410,259 +371,290 @@
     </div>
   </header>
 
-  <!-- EDITA AQUÍ: Pestañas de navegación (puedes cambiar el nombre de cada botón) -->
+  <!-- EDITA AQUÍ: Pestañas de navegación -->
   <nav aria-label="Navegación principal">
     <div class="nav-inner">
       <button class="tab-btn active" data-tab="inicio">Inicio</button>
-      <button class="tab-btn" data-tab="seccion1">Grado 7°</button>
-      <button class="tab-btn" data-tab="seccion2">Grado 10°</button>
-      <button class="tab-btn" data-tab="seccion3">Grado 11°</button>
-      <button class="tab-btn" data-tab="seccion4">PFC / POLE</button>
-      <button class="tab-btn" data-tab="practica">Práctica interactiva</button>
+      <button class="tab-btn" data-tab="grado7">Grado 7°</button>
+      <button class="tab-btn" data-tab="grado10">Grado 10°</button>
+      <button class="tab-btn" data-tab="grado11">Grado 11°</button>
+      <button class="tab-btn" data-tab="pfc">PFC / POLE</button>
     </div>
   </nav>
 
   <main>
-    <!-- SECCIÓN: INICIO -->
+    <!-- INICIO -->
     <section id="inicio" class="section-panel active">
       <div class="section-head">
         <h2>Espacios de aprendizaje</h2>
-        <p>Selecciona un curso para consultar los materiales, guías y actividades disponibles.</p>
+        <p>Selecciona tu grado o curso para acceder a los periodos académicos, guías en PDF y actividades disponibles.</p>
       </div>
 
       <div class="search-box">
-        <input type="search" id="searchInput" placeholder="Buscar curso o tema..." aria-label="Buscar curso o tema" />
+        <input type="search" id="searchInput" placeholder="Buscar grado, periodo o curso..." aria-label="Buscar grado, periodo o curso" />
       </div>
 
       <div class="grid" id="homeCards">
-        <!-- EDITA AQUÍ: Tarjeta 1 -->
-        <article class="card searchable" data-keywords="grado 7 septimo curso 1">
+        <!-- Grado 7° -->
+        <article class="card searchable" data-keywords="grado 7 septimo periodo 1 2 3 4 catedra de la paz">
           <div>
             <span class="badge">Básica Secundaria</span>
             <h3>Grado 7°</h3>
-            <p>[Descripción breve del curso o período académico.]</p>
+            <p>Espacio pensado para mejorar los aprendizajes de Lengua Castellana y Cátedra de la paz, vinculándonos con la era digital y la inteligencia artificial.</p>
             <ul class="topic-list">
-              <li>[Tema o unidad 1]</li>
-              <li>[Tema o unidad 2]</li>
-              <li>[Tema o unidad 3]</li>
+              <li>Periodo 1</li>
+              <li>Periodo 2</li>
+              <li>Periodo 3</li>
+              <li>Periodo 4</li>
+              <li>Cátedra de la paz</li>
             </ul>
           </div>
-          <button class="btn" onclick="switchTab('seccion1')">Entrar a 7°</button>
+          <button class="btn" onclick="switchTab('grado7')">Entrar a 7°</button>
         </article>
 
-        <!-- EDITA AQUÍ: Tarjeta 2 -->
-        <article class="card searchable" data-keywords="grado 10 decimo curso 2">
+        <!-- Grado 10° -->
+        <article class="card searchable" data-keywords="grado 10 decimo periodo 1 2 3 4">
           <div>
             <span class="badge">Educación Media</span>
             <h3>Grado 10°</h3>
-            <p>[Descripción breve del curso o período académico.]</p>
+            <p>Espacio pensado para mejorar los aprendizajes vinculándonos con la era digital y la inteligencia artificial, fortaleciendo la lectura crítica y la producción textual.</p>
             <ul class="topic-list">
-              <li>[Tema o unidad 1]</li>
-              <li>[Tema o unidad 2]</li>
-              <li>[Tema o unidad 3]</li>
+              <li>Periodo 1</li>
+              <li>Periodo 2</li>
+              <li>Periodo 3</li>
+              <li>Periodo 4</li>
             </ul>
           </div>
-          <button class="btn" onclick="switchTab('seccion2')">Entrar a 10°</button>
+          <button class="btn" onclick="switchTab('grado10')">Entrar a 10°</button>
         </article>
 
-        <!-- EDITA AQUÍ: Tarjeta 3 -->
-        <article class="card searchable" data-keywords="grado 11 once curso 3">
+        <!-- Grado 11° -->
+        <article class="card searchable" data-keywords="grado 11 once periodo 1 2 3 4">
           <div>
             <span class="badge">Educación Media</span>
             <h3>Grado 11°</h3>
-            <p>[Descripción breve del curso o período académico.]</p>
+            <p>Espacio pensado para mejorar los aprendizajes vinculándonos con la era digital y la inteligencia artificial, con énfasis en lectura crítica y preparación académica.</p>
             <ul class="topic-list">
-              <li>[Tema o unidad 1]</li>
-              <li>[Tema o unidad 2]</li>
-              <li>[Tema o unidad 3]</li>
+              <li>Periodo 1</li>
+              <li>Periodo 2</li>
+              <li>Periodo 3</li>
+              <li>Periodo 4</li>
             </ul>
           </div>
-          <button class="btn" onclick="switchTab('seccion3')">Entrar a 11°</button>
+          <button class="btn" onclick="switchTab('grado11')">Entrar a 11°</button>
         </article>
 
-        <!-- EDITA AQUÍ: Tarjeta 4 -->
-        <article class="card searchable" data-keywords="pfc pole formacion complementaria curso 4">
+        <!-- PFC / POLE -->
+        <article class="card searchable" data-keywords="pfc pole formacion complementaria semestre 1 semestre 2">
           <div>
-            <span class="badge badge-blue">Formación Docente</span>
+            <span class="badge badge-solid">Formación Complementaria</span>
             <h3>PFC y POLE</h3>
-            <p>[Descripción breve del curso o espacio de formación.]</p>
+            <p>Espacio pensado para fortalecer los aprendizajes y la formación docente vinculándonos con la era digital y la inteligencia artificial.</p>
             <ul class="topic-list">
-              <li>[Tema o módulo 1]</li>
-              <li>[Tema o módulo 2]</li>
-              <li>[Tema o módulo 3]</li>
+              <li>Semestre 1</li>
+              <li>Semestre 2</li>
             </ul>
           </div>
-          <button class="btn" onclick="switchTab('seccion4')">Entrar a PFC / POLE</button>
+          <button class="btn" onclick="switchTab('pfc')">Entrar a PFC / POLE</button>
         </article>
       </div>
 
       <div class="notice">
-        <strong>Cómo usar este portal:</strong> no necesitas crear cuenta ni iniciar sesión. Puedes consultarlo desde computador, tableta o celular. Usa las pestañas superiores para entrar a tu curso y revisar las guías, lecturas y actividades de práctica.
+        <strong>Cómo usar este portal:</strong> no necesitas crear cuenta ni iniciar sesión. Puedes consultarlo desde computador, tableta o celular. Usa las pestañas superiores para entrar a tu curso y abrir o descargar los documentos publicados en cada periodo.
       </div>
     </section>
 
-    <!-- SECCIÓN: GRADO 7 -->
-    <section id="seccion1" class="section-panel">
+    <!-- GRADO 7° -->
+    <section id="grado7" class="section-panel">
+      <div class="back-row">
+        <button class="btn btn-outline" onclick="switchTab('inicio')">← Volver al inicio</button>
+      </div>
       <div class="section-head">
         <h2>Grado 7°</h2>
-        <p>[Escribe aquí una indicación general para este grado.]</p>
+        <p>Recursos y documentos organizados por periodo académico, además del espacio asignado para Cátedra de la paz.</p>
       </div>
       <div class="grid">
         <article class="card">
           <div>
-            <span class="badge">Unidad 1</span>
-            <h3>[Título del tema 1]</h3>
-            <p>[Descripción breve del objetivo o actividad de esta unidad.]</p>
+            <span class="badge">Grado 7°</span>
+            <h3>Periodo 1</h3>
+            <p>Guías de aprendizaje, talleres y documentos en PDF correspondientes al primer periodo.</p>
+            <!-- EDITA AQUÍ: Agrega enlaces a PDF dentro de esta lista
+            <ul class="pdf-list">
+              <li><a class="pdf-link" href="grado-7/periodo-1/guia-1.pdf" target="_blank" rel="noopener"><span>Guía 1</span><span>Ver / Descargar</span></a></li>
+            </ul>
+            -->
           </div>
-          <span class="badge badge-blue">En preparación</span>
+          <div class="folder-hint">Carpeta en GitHub: <code>grado-7/periodo-1/</code></div>
         </article>
+
         <article class="card">
           <div>
-            <span class="badge">Unidad 2</span>
-            <h3>[Título del tema 2]</h3>
-            <p>[Descripción breve del objetivo o actividad de esta unidad.]</p>
+            <span class="badge">Grado 7°</span>
+            <h3>Periodo 2</h3>
+            <p>Guías de aprendizaje, talleres y documentos en PDF correspondientes al segundo periodo.</p>
           </div>
-          <span class="badge badge-blue">En preparación</span>
+          <div class="folder-hint">Carpeta en GitHub: <code>grado-7/periodo-2/</code></div>
         </article>
+
         <article class="card">
           <div>
-            <span class="badge">Unidad 3</span>
-            <h3>[Título del tema 3]</h3>
-            <p>[Descripción breve del objetivo o actividad de esta unidad.]</p>
+            <span class="badge">Grado 7°</span>
+            <h3>Periodo 3</h3>
+            <p>Guías de aprendizaje, talleres y documentos en PDF correspondientes al tercer periodo.</p>
           </div>
-          <span class="badge badge-blue">En preparación</span>
+          <div class="folder-hint">Carpeta en GitHub: <code>grado-7/periodo-3/</code></div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="badge">Grado 7°</span>
+            <h3>Periodo 4</h3>
+            <p>Guías de aprendizaje, talleres y documentos en PDF correspondientes al cuarto periodo.</p>
+          </div>
+          <div class="folder-hint">Carpeta en GitHub: <code>grado-7/periodo-4/</code></div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="badge badge-solid">Curso adicional</span>
+            <h3>Cátedra de la paz</h3>
+            <p>Talleres, lecturas y actividades de formación ciudadana y convivencia escolar para grado séptimo.</p>
+          </div>
+          <div class="folder-hint">Carpeta en GitHub: <code>grado-7/catedra-de-la-paz/</code></div>
         </article>
       </div>
     </section>
 
-    <!-- SECCIÓN: GRADO 10 -->
-    <section id="seccion2" class="section-panel">
+    <!-- GRADO 10° -->
+    <section id="grado10" class="section-panel">
+      <div class="back-row">
+        <button class="btn btn-outline" onclick="switchTab('inicio')">← Volver al inicio</button>
+      </div>
       <div class="section-head">
         <h2>Grado 10°</h2>
-        <p>[Escribe aquí una indicación general para este grado.]</p>
+        <p>Recursos y documentos organizados por periodo académico para fortalecer los aprendizajes en la era digital y de la inteligencia artificial.</p>
       </div>
       <div class="grid">
         <article class="card">
           <div>
-            <span class="badge">Unidad 1</span>
-            <h3>[Título del tema 1]</h3>
-            <p>[Descripción breve del objetivo o actividad de esta unidad.]</p>
+            <span class="badge">Grado 10°</span>
+            <h3>Periodo 1</h3>
+            <p>Guías de aprendizaje, lecturas y talleres en PDF correspondientes al primer periodo.</p>
           </div>
-          <span class="badge badge-blue">En preparación</span>
+          <div class="folder-hint">Carpeta en GitHub: <code>grado-10/periodo-1/</code></div>
         </article>
+
         <article class="card">
           <div>
-            <span class="badge">Unidad 2</span>
-            <h3>[Título del tema 2]</h3>
-            <p>[Descripción breve del objetivo o actividad de esta unidad.]</p>
+            <span class="badge">Grado 10°</span>
+            <h3>Periodo 2</h3>
+            <p>Guías de aprendizaje, lecturas y talleres en PDF correspondientes al segundo periodo.</p>
           </div>
-          <span class="badge badge-blue">En preparación</span>
+          <div class="folder-hint">Carpeta en GitHub: <code>grado-10/periodo-2/</code></div>
         </article>
+
         <article class="card">
           <div>
-            <span class="badge">Unidad 3</span>
-            <h3>[Título del tema 3]</h3>
-            <p>[Descripción breve del objetivo o actividad de esta unidad.]</p>
+            <span class="badge">Grado 10°</span>
+            <h3>Periodo 3</h3>
+            <p>Guías de aprendizaje, lecturas y talleres en PDF correspondientes al tercer periodo.</p>
           </div>
-          <span class="badge badge-blue">En preparación</span>
+          <div class="folder-hint">Carpeta en GitHub: <code>grado-10/periodo-3/</code></div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="badge">Grado 10°</span>
+            <h3>Periodo 4</h3>
+            <p>Guías de aprendizaje, lecturas y talleres en PDF correspondientes al cuarto periodo.</p>
+          </div>
+          <div class="folder-hint">Carpeta en GitHub: <code>grado-10/periodo-4/</code></div>
         </article>
       </div>
     </section>
 
-    <!-- SECCIÓN: GRADO 11 -->
-    <section id="seccion3" class="section-panel">
+    <!-- GRADO 11° -->
+    <section id="grado11" class="section-panel">
+      <div class="back-row">
+        <button class="btn btn-outline" onclick="switchTab('inicio')">← Volver al inicio</button>
+      </div>
       <div class="section-head">
         <h2>Grado 11°</h2>
-        <p>[Escribe aquí una indicación general para este grado.]</p>
+        <p>Recursos y documentos organizados por periodo académico para fortalecer los aprendizajes en la era digital y de la inteligencia artificial.</p>
       </div>
       <div class="grid">
         <article class="card">
           <div>
-            <span class="badge">Unidad 1</span>
-            <h3>[Título del tema 1]</h3>
-            <p>[Descripción breve del objetivo o actividad de esta unidad.]</p>
+            <span class="badge">Grado 11°</span>
+            <h3>Periodo 1</h3>
+            <p>Guías de aprendizaje, lecturas y talleres en PDF correspondientes al primer periodo.</p>
           </div>
-          <span class="badge badge-blue">En preparación</span>
+          <div class="folder-hint">Carpeta en GitHub: <code>grado-11/periodo-1/</code></div>
         </article>
+
         <article class="card">
           <div>
-            <span class="badge">Unidad 2</span>
-            <h3>[Título del tema 2]</h3>
-            <p>[Descripción breve del objetivo o actividad de esta unidad.]</p>
+            <span class="badge">Grado 11°</span>
+            <h3>Periodo 2</h3>
+            <p>Guías de aprendizaje, lecturas y talleres en PDF correspondientes al segundo periodo.</p>
           </div>
-          <span class="badge badge-blue">En preparación</span>
+          <div class="folder-hint">Carpeta en GitHub: <code>grado-11/periodo-2/</code></div>
         </article>
+
         <article class="card">
           <div>
-            <span class="badge">Unidad 3</span>
-            <h3>[Título del tema 3]</h3>
-            <p>[Descripción breve del objetivo o actividad de esta unidad.]</p>
+            <span class="badge">Grado 11°</span>
+            <h3>Periodo 3</h3>
+            <p>Guías de aprendizaje, lecturas y talleres en PDF correspondientes al tercer periodo.</p>
           </div>
-          <button class="btn" onclick="switchTab('practica')">Ir a práctica</button>
+          <div class="folder-hint">Carpeta en GitHub: <code>grado-11/periodo-3/</code></div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="badge">Grado 11°</span>
+            <h3>Periodo 4</h3>
+            <p>Guías de aprendizaje, lecturas y talleres en PDF correspondientes al cuarto periodo.</p>
+          </div>
+          <div class="folder-hint">Carpeta en GitHub: <code>grado-11/periodo-4/</code></div>
         </article>
       </div>
     </section>
 
-    <!-- SECCIÓN: PFC / POLE -->
-    <section id="seccion4" class="section-panel">
+    <!-- PFC / POLE -->
+    <section id="pfc" class="section-panel">
+      <div class="back-row">
+        <button class="btn btn-outline" onclick="switchTab('inicio')">← Volver al inicio</button>
+      </div>
       <div class="section-head">
-        <h2>PFC y POLE</h2>
-        <p>[Escribe aquí una indicación general para este espacio.]</p>
+        <h2>Programa de Formación Complementaria (PFC) y POLE</h2>
+        <p>Materiales académicos, lecturas y documentos organizados por semestre.</p>
       </div>
-      <div class="grid">
+      <div class="grid-two">
         <article class="card">
           <div>
-            <span class="badge badge-blue">Módulo 1</span>
-            <h3>[Título del módulo o documento 1]</h3>
-            <p>[Descripción breve del recurso o lineamiento.]</p>
+            <span class="badge badge-solid">PFC / POLE</span>
+            <h3>Semestre 1</h3>
+            <p>Documentos, guías de estudio y recursos digitales correspondientes al primer semestre.</p>
           </div>
-          <span class="badge">En preparación</span>
+          <div class="folder-hint">Carpeta en GitHub: <code>pfc/semestre-1/</code></div>
         </article>
-        <article class="card">
-          <div>
-            <span class="badge badge-blue">Módulo 2</span>
-            <h3>[Título del módulo o documento 2]</h3>
-            <p>[Descripción breve del recurso o lineamiento.]</p>
-          </div>
-          <span class="badge">En preparación</span>
-        </article>
-        <article class="card">
-          <div>
-            <span class="badge badge-blue">Módulo 3</span>
-            <h3>[Título del módulo o documento 3]</h3>
-            <p>[Descripción breve del recurso o lineamiento.]</p>
-          </div>
-          <span class="badge">En preparación</span>
-        </article>
-      </div>
-    </section>
 
-    <!-- SECCIÓN: PRÁCTICA INTERACTIVA (PLANTILLA) -->
-    <section id="practica" class="section-panel">
-      <div class="section-head">
-        <h2>Práctica interactiva</h2>
-        <p>Responde las preguntas de repaso y consulta la retroalimentación inmediata al seleccionar una opción.</p>
-      </div>
-
-      <div class="quiz-box">
-        <div class="quiz-passage" id="quizPassage"></div>
-        <div class="quiz-q" id="quizQuestion"></div>
-        <div class="options" id="quizOptions"></div>
-        <div class="feedback" id="quizFeedback"></div>
-        <div class="quiz-footer">
-          <span class="score-pill" id="scorePill">Aciertos: 0 / 0</span>
+        <article class="card">
           <div>
-            <button class="btn btn-outline" id="resetBtn" onclick="resetQuiz()">Reiniciar</button>
-            <button class="btn" id="nextBtn" onclick="nextQuestion()" style="display:none;">Siguiente pregunta</button>
+            <span class="badge badge-solid">PFC / POLE</span>
+            <h3>Semestre 2</h3>
+            <p>Documentos, guías de estudio y recursos digitales correspondientes al segundo semestre.</p>
           </div>
-        </div>
+          <div class="folder-hint">Carpeta en GitHub: <code>pfc/semestre-2/</code></div>
+        </article>
       </div>
     </section>
   </main>
 
-  <!-- EDITA AQUÍ: Pie de página -->
   <footer>
-    I.E. Escuela Normal Superior del Bajo Cauca · Lengua Castellana y PFC · Portal alojado en GitHub Pages
+    Lengua Castellana y PFC · Caucasia, Antioquia · Portal alojado en GitHub Pages
   </footer>
 
   <script>
@@ -693,119 +685,6 @@
         card.style.display = hay.includes(q) ? 'flex' : 'none';
       });
     });
-
-    /*
-      EDITA AQUÍ: Preguntas del cuestionario interactivo.
-      - passage: texto o fragmento base (puedes dejarlo vacío '' si no aplica).
-      - question: enunciado de la pregunta.
-      - options: cuatro opciones de respuesta (A, B, C, D).
-      - answer: índice de la respuesta correcta (0 = A, 1 = B, 2 = C, 3 = D).
-      - explanation: retroalimentación breve que verá el estudiante.
-    */
-    const quizData = [
-      {
-        passage: '[Escribe aquí el texto, fragmento o contexto para la pregunta 1.]',
-        question: '[Escribe aquí el enunciado de la pregunta 1.]',
-        options: [
-          '[Opción A]',
-          '[Opción B — marcada como correcta en este ejemplo]',
-          '[Opción C]',
-          '[Opción D]'
-        ],
-        answer: 1,
-        explanation: '[Escribe aquí la explicación breve de la respuesta correcta.]'
-      },
-      {
-        passage: '[Escribe aquí el texto, fragmento o contexto para la pregunta 2.]',
-        question: '[Escribe aquí el enunciado de la pregunta 2.]',
-        options: [
-          '[Opción A]',
-          '[Opción B]',
-          '[Opción C — marcada como correcta en este ejemplo]',
-          '[Opción D]'
-        ],
-        answer: 2,
-        explanation: '[Escribe aquí la explicación breve de la respuesta correcta.]'
-      }
-    ];
-
-    let currentIdx = 0;
-    let score = 0;
-    let answeredCount = 0;
-
-    function renderQuestion() {
-      const item = quizData[currentIdx];
-      const passageEl = document.getElementById('quizPassage');
-      if (item.passage && item.passage.trim() !== '') {
-        passageEl.textContent = item.passage;
-        passageEl.style.display = 'block';
-      } else {
-        passageEl.style.display = 'none';
-      }
-
-      document.getElementById('quizQuestion').textContent = `Pregunta ${currentIdx + 1} de ${quizData.length}: ${item.question}`;
-      const optionsEl = document.getElementById('quizOptions');
-      optionsEl.innerHTML = '';
-      const fb = document.getElementById('quizFeedback');
-      fb.className = 'feedback';
-      fb.textContent = '';
-      document.getElementById('nextBtn').style.display = 'none';
-
-      item.options.forEach((opt, i) => {
-        const b = document.createElement('button');
-        b.className = 'opt-btn';
-        b.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
-        b.onclick = () => selectAnswer(i, b);
-        optionsEl.appendChild(b);
-      });
-
-      document.getElementById('scorePill').textContent = `Aciertos: ${score} / ${answeredCount}`;
-    }
-
-    function selectAnswer(selectedIdx, btn) {
-      const item = quizData[currentIdx];
-      const allBtns = document.querySelectorAll('.opt-btn');
-      allBtns.forEach(b => (b.disabled = true));
-      answeredCount++;
-
-      const fb = document.getElementById('quizFeedback');
-      if (selectedIdx === item.answer) {
-        score++;
-        btn.classList.add('correct');
-        fb.className = 'feedback show ok';
-        fb.textContent = `Correcto. ${item.explanation}`;
-      } else {
-        btn.classList.add('incorrect');
-        allBtns[item.answer].classList.add('correct');
-        fb.className = 'feedback show bad';
-        fb.textContent = `Respuesta incorrecta. La opción correcta es ${String.fromCharCode(65 + item.answer)}. ${item.explanation}`;
-      }
-
-      document.getElementById('scorePill').textContent = `Aciertos: ${score} / ${answeredCount}`;
-      const nextBtn = document.getElementById('nextBtn');
-      if (currentIdx < quizData.length - 1) {
-        nextBtn.textContent = 'Siguiente pregunta';
-        nextBtn.style.display = 'inline-flex';
-      } else {
-        nextBtn.style.display = 'none';
-      }
-    }
-
-    function nextQuestion() {
-      if (currentIdx < quizData.length - 1) {
-        currentIdx++;
-        renderQuestion();
-      }
-    }
-
-    function resetQuiz() {
-      currentIdx = 0;
-      score = 0;
-      answeredCount = 0;
-      renderQuestion();
-    }
-
-    renderQuestion();
   </script>
 </body>
 </html>
